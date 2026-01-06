@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>votingapp | Secure. Transparent. Decentralized.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <div class="logo-icon">🗳</div>
+                <span>votingapp</span>
+            </a>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Sign In</a>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Create Account</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero fade-up">
+            <div class="container">
+                <div class="hero-badge">Next-Gen Election Security</div>
+                <h1 class="display-1">The Future of <span class="text-gradient">Digital Democracy.</span></h1>
+                <p>
+                    Experience an enterprise-grade voting platform designed for transparency,
+                    security, and ease of use. Empowering every voice with cryptographic certainty.
+                </p>
+                <div style="display: flex; gap: 1.5rem; justify-content: center;">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary"
+                        style="padding: 1rem 2.5rem; font-size: 1.1rem;">Get Started Now</a>
+                    <a href="#features" class="btn btn-outline" style="padding: 1rem 2rem;">Explore Features</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section fade-up" style="background: rgba(15, 23, 42, 0.3);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Trust Through Transparency</h2>
+                    <p>Built with cutting-edge security to ensure every vote is counted, verified, and permanent.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="glass-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3 style="margin-bottom: 1rem;">End-to-End Encryption</h3>
+                        <p style="color: var(--text-400);">Every selection is encrypted at the source, protecting voter
+                            privacy while maintaining system integrity.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="feature-icon">⛓️</div>
+                        <h3 style="margin-bottom: 1rem;">Immutable Ledger</h3>
+                        <p style="color: var(--text-400);">Votes are recorded on a decentralized ledger, making it
+                            impossible to alter or delete cast ballots.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 style="margin-bottom: 1rem;">Real-Time Auditing</h3>
+                        <p style="color: var(--text-400);">Live monitoring and cryptographic receipts allow for instant
+                            verification by both voters and officials.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <div class="fade-up">
+                        <h2 class="display-2" style="margin-bottom: 1.5rem;">Verified <span
+                                class="text-gradient">Integrity.</span></h2>
+                        <p style="margin-bottom: 2rem;">Our platform goes beyond simple digital forms. We provide a
+                            robust ecosystem for managing elections of any scale—from local organizations to national
+                            polls.</p>
+                        <ul style="list-style: none; display: grid; gap: 1rem; color: var(--text-400);">
+                            <li>✓ Multi-Factor Authentication</li>
+                            <li>✓ Cryptographic Vote Receipts</li>
+                            <li>✓ Instant Results Aggregation</li>
+                            <li>✓ Accessible & Inclusive Design</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card fade-up"
+                        style="background: var(--bg-slate-900); border-color: var(--brand-primary); padding: 4rem; text-align: center;">
+                        <div style="font-size: 5rem; margin-bottom: 2rem;">🔒</div>
+                        <h3>Highest Security Standard</h3>
+                        <p style="color: var(--text-400); margin-top: 1rem;">Compliant with international digital voting
+                            security protocols.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <a href="#" class="logo" style="justify-content: center;">
+                    <div class="logo-icon">🗳</div>
+                    <span>votingapp</span>
+                </a>
+            </div>
+            <p>&copy; 2026 votingapp Inc. All rights reserved. Shaping the future of digital democracy.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

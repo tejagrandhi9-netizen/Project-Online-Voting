@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrative Portal | votingapp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <div class="logo-icon">🗳</div>
+                <span>votingapp Admin</span>
+            </a>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <span style="color: var(--text-400); font-size: 0.9rem;">Admin Account: <strong>{{ session['username']
+                        }}</strong></span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 8rem; padding-bottom: 6rem;">
+        <header style="margin-bottom: 4rem;" class="fade-up">
+            <h1 class="display-2" style="margin-bottom: 0.5rem;">System <span class="text-gradient">Control.</span></h1>
+            <p style="color: var(--text-400);">Manage nodes, verify ballots, and monitor election integrity in
+                real-time.</p>
+        </header>
+
+        <div class="stat-group fade-up">
+            <div class="stat-card">
+                <div
+                    style="width: 48px; height: 48px; background: rgba(99, 102, 241, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--brand-primary);">
+                    📊</div>
+                <div>
+                    <div class="stat-label">System Performance</div>
+                    <div class="stat-val" style="color: var(--semantic-success);">OPTIMAL</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div
+                    style="width: 48px; height: 48px; background: rgba(6, 182, 212, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--brand-secondary);">
+                    👤</div>
+                <div>
+                    <div class="stat-label">Total Registered Citizens</div>
+                    <div class="stat-val">1,240</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid fade-up" style="grid-template-columns: repeat(3, 1fr); margin-top: 2rem;">
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1rem;">Election Status</h3>
+                <p style="color: var(--text-400); margin-bottom: 2rem;">Current State: <strong
+                        style="color: var(--semantic-success);">ACTIVE</strong></p>
+                <button class="btn btn-outline" style="width: 100%;">Deactivate Nodes</button>
+            </div>
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1rem;">Candidate Registry</h3>
+                <p style="color: var(--text-400); margin-bottom: 2rem;">Current Candidates: <strong>05</strong></p>
+                <button class="btn btn-primary" style="width: 100%;">Audit Registry</button>
+            </div>
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1rem;">Cryptographic Logs</h3>
+                <p style="color: var(--text-400); margin-bottom: 2rem;">Integrity Check: <strong
+                        style="color: var(--semantic-success);">VERIFIED</strong></p>
+                <button class="btn btn-outline" style="width: 100%;">Download Ledger</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 votingapp Admin Console. Professional Grade Security.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

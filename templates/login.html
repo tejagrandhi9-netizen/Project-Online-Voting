@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | votingapp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <div class="logo-icon">🗳</div>
+                <span>votingapp</span>
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline">Create Account</a>
+        </div>
+    </nav>
+
+    <main class="auth-layout fade-up">
+        <div class="auth-card glass-card" style="max-width: 440px;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div
+                    style="width: 64px; height: 64px; background: rgba(99, 102, 241, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem;">
+                    🛡️</div>
+                <h2 style="font-size: 2rem; letter-spacing: -0.04em; margin-bottom: 0.5rem;">Citizen Sign In</h2>
+                <p style="color: var(--text-400); font-size: 0.95rem;">Enter your credentials to access the portal.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div style="margin-bottom: 2rem;">
+                {% for category, message in messages %}
+                <div
+                    style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--semantic-error); color: var(--semantic-error); padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="username">Access Identity (Username)</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="johndoe_verified"
+                        required>
+                </div>
+                <div class="form-group" style="margin-bottom: 2.5rem;">
+                    <label class="form-label" for="password">Security Key (Password)</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••"
+                        required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="padding: 1rem; width: 100%;">Authenticate
+                    Session</button>
+            </form>
+
+            <div
+                style="text-align: center; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                <p style="color: var(--text-500); font-size: 0.9rem;">
+                    New to the platform? <a href="{{ url_for('register') }}"
+                        style="color: var(--brand-primary); font-weight: 600; text-decoration: none;">Register Now</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 votingapp. Secure. Transparent. Reliable.</p>
+    </footer>
+</body>
+
+</html>
